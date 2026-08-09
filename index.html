@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Канбан-доска | Task Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Верхняя панель с датой/временем и настройками -->
+        <div class="top-bar">
+            <div id="datetime-display" class="datetime"></div>
+            <div class="controls">
+                <select id="lang-select">
+                    <option value="ru">Русский</option>
+                    <option value="en">English</option>
+                    <option value="zh">中文 (Chinese)</option>
+                    <option value="es">Español</option>
+                    <option value="uk">Українська</option>
+                    <option value="kk">Қазақша</option>
+                </select>
+                <button id="theme-toggle" title="Переключить тему">☀️</button>
+            </div>
+        </div>
+
+        <header>
+            <div class="header-titles">
+                <h1 data-i18n="title">Канбан-доска</h1>
+                <p class="subtitle" data-i18n="subtitle">Добавляйте задачи и перетаскивайте их между колонками, чтобы изменить статус</p>
+            </div>
+            <div class="add-task-container">
+                <input type="text" id="task-input" data-i18n-placeholder="placeholder" placeholder="Введите новую задачу..." autocomplete="off">
+                <button id="add-btn" data-i18n="addBtn">Добавить</button>
+            </div>
+        </header>
+
+        <main class="board">
+            <!-- Колонка "В планах" -->
+            <div class="column">
+                <div class="column-header">
+                    <h2 data-i18n="todo">В планах</h2>
+                </div>
+                <div class="task-list" data-status="todo" data-empty-text="Перетащите задачу сюда"></div>
+            </div>
+
+            <!-- Колонка "В процессе" -->
+            <div class="column">
+                <div class="column-header">
+                    <h2 data-i18n="inProgress">В процессе</h2>
+                </div>
+                <div class="task-list" data-status="in-progress" data-empty-text="Перетащите задачу сюда"></div>
+            </div>
+
+            <!-- Колонка "Готово" -->
+            <div class="column">
+                <div class="column-header">
+                    <h2 data-i18n="done">Готово</h2>
+                </div>
+                <div class="task-list" data-status="done" data-empty-text="Перетащите задачу сюда"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
